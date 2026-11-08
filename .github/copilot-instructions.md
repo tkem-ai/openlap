@@ -7,15 +7,29 @@ review process.
 ## Code Review
 
 - Reviews **amend `.github/copilot-review.md` in place** (header: date, commit, build
-  status, tests, one *Verified* paragraph); never new files, dated sections or a
-  per-commit change summary (git history is the record).
+  status, tests); never new files, dated sections, a per-commit change summary or a
+  list of what was verified (git history is the record).
 - Findings are tables ordered High, Medium, Low, Info with columns
   `# | Priority | Location | Finding`; renumber after changes; cross-reference as
   "Code #3". **Resolved issues are removed**, never marked resolved.
-- Keep it brief: one or two sentences per row, numbers only where they decide
-  something, current snapshot only (no comparisons with earlier releases). Record
+- Name the reviewed commit by hash and subject plus its branch; after a rebase replace
+  stale hashes instead of narrating history. List only the Node, Angular and platform
+  versions actually run.
+- Keep it brief: under 100 lines, one or two sentences per row, numbers only where
+  they decide something, current snapshot only (no comparisons with earlier releases).
+  Drop "no issues" sections and Info rows that only restate accepted design. Record
   settled matters under *Maintainer Decisions*. A review changes nothing; fix only
   when asked.
+- `CHANGELOG.md` is reviewed, never edited: `X.Y.Z YYYY-MM-DD` headings underlined
+  with dashes, imperative one-line bullets ending with a period, a blank line between
+  bullets, two blank lines between releases; every user-visible change needs an entry,
+  dependency bumps are one "Update dependencies." line.
+- Verify before reporting: run `npm run build` and the translation key check from
+  `AGENTS.md`, and read the code path end to end (`carrera/`, `backend/`, `rms/`,
+  `settings/firmware.page.ts`) before describing its behaviour.
+- Whatever could not be verified must show up: mark the finding, figure or status as
+  unverified where it stands (e.g. "not run on hardware", "CI not run for this
+  commit") and say why. Never state an unchecked claim as fact or leave it out.
 - Do not flag the conventions in `AGENTS.md` (loose equality, legacy template syntax,
   NgModules, split `rxjs` imports, missing tests, `strictNullChecks: false`
   consequences unless they cause a bug). Do flag protocol or framing errors,

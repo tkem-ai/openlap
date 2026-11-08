@@ -19,7 +19,8 @@ ionic cordova build ios --prod
 ```
 
 No test suite, linter or formatter exists (the `test`/`lint` targets in `angular.json`
-have no installed dependencies). CI builds android, ios and pwa on every push and PR.
+have no installed dependencies). CI builds android, ios and pwa on every push and PR;
+without `gh`, check runs via `https://api.github.com/repos/tkem/openlap/actions/runs?branch=<branch>`.
 
 ## Code Style
 
@@ -94,6 +95,5 @@ have no installed dependencies). CI builds android, ios and pwa on every push an
 ## Git
 
 - Commit subjects are short imperative sentences ending with a period, one logical
-  change per commit. Check which branches exist on the remote before choosing a base.
-- Run `npm run build` before pushing. Update this file in the same PR that changes a
-  convention, and keep it under 100 lines.
+  change per commit. Run `npm run build` before pushing. Update this file in the same
+  PR that changes a convention, and keep it under 100 lines.
