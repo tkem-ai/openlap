@@ -1,8 +1,8 @@
-import { AfterViewInit, Component, Input, OnInit, ViewChild } from '@angular/core';
+import { AfterViewInit, Component, Input, OnInit, ViewChild, ChangeDetectionStrategy } from '@angular/core';
 
 import { AbstractControl, AbstractControlOptions, FormBuilder, FormControl, FormGroup } from '@angular/forms';
 
-import { IonInput, IonToggle, ModalController } from '@ionic/angular';
+import { IonInput, IonToggle, ModalController } from '@ionic/angular/lazy';
 
 import { RaceOptions } from '../app-settings';
 
@@ -75,6 +75,7 @@ function createRaceForm(fb: FormBuilder, params: Record<string, any>) {
 
 @Component({
     templateUrl: 'race-settings.component.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class RaceSettingsComponent implements AfterViewInit, OnInit {

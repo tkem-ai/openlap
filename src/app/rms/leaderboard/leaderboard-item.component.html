@@ -1,4 +1,4 @@
-<outline class="position cell" [color]="item.driver?.color">
+<outline class="position cell" [color]="$safeNavigationMigration(item.driver?.color)">
     {{item.position + 1}}
 </outline>
 <div *ngFor="let field of fields" [ngSwitch]="field" [ngClass]="[field, 'cell']">

@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { CanDeactivateFn } from '@angular/router';
 
 import { Subject, Subscription, timer } from 'rxjs';
@@ -17,6 +17,7 @@ const delay = (ms: number) => new Promise(res => setTimeout(res, ms));
 
 @Component({
     templateUrl: 'firmware.page.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class FirmwarePage implements OnDestroy, OnInit {

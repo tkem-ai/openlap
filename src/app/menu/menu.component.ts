@@ -1,6 +1,6 @@
-import { Component, Input, OnChanges, SimpleChanges, ViewChild } from '@angular/core';
+import { Component, Input, OnChanges, SimpleChanges, ViewChild, ChangeDetectionStrategy } from '@angular/core';
 
-import { ModalController, NavController } from '@ionic/angular';
+import { ModalController, NavController } from '@ionic/angular/lazy';
 
 import { take } from 'rxjs/operators';
 
@@ -17,6 +17,7 @@ import { ConnectionsComponent } from './connections.component';
 @Component({
     selector: 'menu',
     templateUrl: 'menu.component.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class MenuComponent implements OnChanges {

@@ -1,4 +1,4 @@
-import { AfterViewInit, Component, Inject, OnInit, OnDestroy, ViewChild, isDevMode } from '@angular/core';
+import { AfterViewInit, Component, Inject, OnInit, OnDestroy, ViewChild, isDevMode, ChangeDetectionStrategy } from '@angular/core';
 
 import { SwUpdate } from '@angular/service-worker';
 
@@ -50,6 +50,7 @@ const STATE_MESSAGES = {
 @Component({
     selector: 'app-root',
     templateUrl: 'app.component.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class AppComponent implements AfterViewInit, OnInit, OnDestroy {

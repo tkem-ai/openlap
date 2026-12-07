@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 
-import { Platform } from '@ionic/angular';
+import { Platform } from '@ionic/angular/lazy';
 
 import { EMPTY, NextObserver, Observable, from } from 'rxjs';
 import { catchError, switchMap } from 'rxjs/operators';

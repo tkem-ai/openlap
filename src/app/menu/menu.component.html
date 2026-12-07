@@ -56,7 +56,7 @@
       </div>
       <div *ngIf="!mode">
         <ion-item-group *ngIf="open">
-          <connections [selected]="cu?.peripheral"></connections>
+          <connections [selected]="$safeNavigationMigration(cu?.peripheral)"></connections>
         </ion-item-group>
         <ion-item-group *ngIf="cu">
           <ion-item button (click)="reconnect()">

@@ -1,6 +1,6 @@
-import { Component, Input, OnDestroy, OnInit } from '@angular/core';
+import { Component, Input, OnDestroy, OnInit, ChangeDetectionStrategy } from '@angular/core';
 
-import { PopoverController } from '@ionic/angular';
+import { PopoverController } from '@ionic/angular/lazy';
 
 import { Subscription } from 'rxjs';
 
@@ -9,6 +9,7 @@ import { LoggingService } from '../services';
 
 @Component({
     templateUrl: 'tuning.menu.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class TuningMenu implements OnDestroy, OnInit {

@@ -1,6 +1,6 @@
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit, ChangeDetectionStrategy } from '@angular/core';
 
-import { ModalController } from '@ionic/angular';
+import { ModalController } from '@ionic/angular/lazy';
 
 import { firstValueFrom, Observable } from 'rxjs';
 
@@ -15,6 +15,7 @@ import { ControlUnitButton } from '../carrera';
 
 @Component({
     templateUrl: 'drivers.page.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class DriversPage implements OnDestroy, OnInit {

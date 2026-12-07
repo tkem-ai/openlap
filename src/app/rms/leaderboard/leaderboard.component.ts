@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, ChangeDetectorRef, Component, Input, OnDestroy, ViewChild } from '@angular/core';
 
-import { IonModal, Platform } from '@ionic/angular';
+import { IonModal, Platform } from '@ionic/angular/lazy';
 
 import { Subscription } from 'rxjs';
 

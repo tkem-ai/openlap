@@ -3,12 +3,12 @@ import 'zone.js';
 import 'zone.js/plugins/zone-patch-cordova';
 
 import { ErrorHandler, Injectable, NgModule } from '@angular/core';
-import { provideHttpClient, withInterceptorsFromDi } from '@angular/common/http';
+import { provideHttpClient, withInterceptorsFromDi, withXhr } from '@angular/common/http';
 import { BrowserModule } from '@angular/platform-browser';
 import { RouteReuseStrategy } from '@angular/router';
 import { ServiceWorkerModule, SwRegistrationOptions } from '@angular/service-worker';
 
-import { IonicModule, IonicRouteStrategy, Platform } from '@ionic/angular';
+import { IonicModule, IonicRouteStrategy, Platform } from '@ionic/angular/lazy';
 
 import { AndroidFullScreen } from '@awesome-cordova-plugins/android-full-screen/ngx';
 import { AppVersion } from '@awesome-cordova-plugins/app-version/ngx';
@@ -89,7 +89,7 @@ export function swRegistrationOptions(platform: Platform) {
       useFactory: swRegistrationOptions,
       deps: [Platform]
     },
-    provideHttpClient(withInterceptorsFromDi()),
+    provideHttpClient(withXhr(), withInterceptorsFromDi()),
     provideTranslateService({
       loader: provideTranslateHttpLoader({prefix: "./assets/i18n/"}),
       fallbackLang: "en",

@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 
-import { Platform } from '@ionic/angular';
+import { Platform } from '@ionic/angular/lazy';
 
 import { BLE, BLEScanOptions } from '@awesome-cordova-plugins/ble/ngx';
 
