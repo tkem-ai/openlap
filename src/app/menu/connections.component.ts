@@ -1,6 +1,6 @@
 import { Component, Inject, Input, OnDestroy, OnInit, ChangeDetectionStrategy } from '@angular/core';
 
-import { Platform } from '@ionic/angular';
+import { Platform } from '@ionic/angular/lazy';
 
 import { EMPTY, Observable, Subscription, from } from 'rxjs';
 import { catchError, filter, mergeMap, scan, take, tap } from 'rxjs/operators';

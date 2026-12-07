@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 
-import { AlertController } from '@ionic/angular';
+import { AlertController } from '@ionic/angular/lazy';
 import { AlertOptions } from '@ionic/core';
 
 import { firstValueFrom } from 'rxjs';

@@ -8,7 +8,7 @@ import { BrowserModule } from '@angular/platform-browser';
 import { RouteReuseStrategy } from '@angular/router';
 import { ServiceWorkerModule, SwRegistrationOptions } from '@angular/service-worker';
 
-import { IonicModule, IonicRouteStrategy, Platform } from '@ionic/angular';
+import { IonicModule, IonicRouteStrategy, Platform } from '@ionic/angular/lazy';
 
 import { AndroidFullScreen } from '@awesome-cordova-plugins/android-full-screen/ngx';
 import { AppVersion } from '@awesome-cordova-plugins/app-version/ngx';

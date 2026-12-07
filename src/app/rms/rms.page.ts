@@ -1,7 +1,7 @@
 import { Component, OnDestroy, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 
-import { PopoverController, MenuController, AlertController, ModalController } from '@ionic/angular';
+import { PopoverController, MenuController, AlertController, ModalController } from '@ionic/angular/lazy';
 
 import { TranslateService } from '@ngx-translate/core';
 

@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 
-import { Platform } from '@ionic/angular';
+import { Platform } from '@ionic/angular/lazy';
 
 import { AndroidFullScreen } from '@awesome-cordova-plugins/android-full-screen/ngx';
 import { AppVersion } from '@awesome-cordova-plugins/app-version/ngx';

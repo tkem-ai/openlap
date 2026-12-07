@@ -2,7 +2,7 @@ import { Injectable } from '@angular/core';
 
 import { TextToSpeechAdvanced, TTSOptions, TTSVoice } from '@awesome-cordova-plugins/text-to-speech-advanced/ngx';
 
-import { Platform } from '@ionic/angular';
+import { Platform } from '@ionic/angular/lazy';
 
 import { LoggingService } from './logging.service';
 

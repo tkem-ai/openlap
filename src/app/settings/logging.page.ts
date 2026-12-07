@@ -1,6 +1,6 @@
 import { Component, ChangeDetectionStrategy } from '@angular/core';
 
-import { PopoverController } from '@ionic/angular';
+import { PopoverController } from '@ionic/angular/lazy';
 
 import { LoggingService } from '../services';
 

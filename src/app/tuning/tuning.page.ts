@@ -1,6 +1,6 @@
 import { ChangeDetectorRef, Component, OnDestroy, OnInit, ChangeDetectionStrategy } from '@angular/core';
 
-import { PopoverController } from '@ionic/angular';
+import { PopoverController } from '@ionic/angular/lazy';
 
 import { Observable, Subject, Subscription } from 'rxjs';
 import { debounceTime, filter, groupBy, map, mergeMap, switchMap } from 'rxjs/operators';

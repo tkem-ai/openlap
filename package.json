@@ -33,8 +33,7 @@
     "@awesome-cordova-plugins/splash-screen": "^9.1.2",
     "@awesome-cordova-plugins/status-bar": "^9.1.2",
     "@awesome-cordova-plugins/text-to-speech-advanced": "^9.1.2",
-    "@ionic/angular": "^8.5.6",
-    "@ionic/cordova-builders": "^12.2.0",
+    "@ionic/angular": "^9.0.15",
     "@ionic/storage-angular": "^4.0.0",
     "@ngx-translate/core": "^17.0.0",
     "@ngx-translate/http-loader": "^17.0.0",
@@ -54,10 +53,10 @@
     "cordova-plugin-tts-advanced": "^0.5.2",
     "cordova-plugin-x-socialsharing": "^6.0.3",
     "cordova-sqlite-storage": "^7.0.0",
-    "ionicons": "^8.0.0",
+    "ionicons": "^8.1.1",
     "rxjs": "^7.5.0",
     "tslib": "^2.3.1",
-    "zone.js": "~0.15.1"
+    "zone.js": "^0.16.3"
   },
   "devDependencies": {
     "@angular/build": "^22.3.0",
@@ -65,7 +64,8 @@
     "@angular/compiler": "^22.3.2",
     "@angular/compiler-cli": "^22.3.2",
     "@angular/language-service": "^22.3.2",
-    "@ionic/angular-toolkit": "^12.2.0",
+    "@ionic/angular-toolkit": "^13.0.0",
+    "@ionic/cordova-builders": "^13.0.0",
     "es6-promise-plugin": "^4.2.2",
     "ts-node": "~8.3.0",
     "typescript": "~6.0.3"

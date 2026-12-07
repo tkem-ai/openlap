@@ -2,7 +2,7 @@ import { AfterViewInit, Component, Input, OnInit, ViewChild, ChangeDetectionStra
 
 import { AbstractControl, AbstractControlOptions, FormBuilder, FormControl, FormGroup } from '@angular/forms';
 
-import { IonInput, IonToggle, ModalController } from '@ionic/angular';
+import { IonInput, IonToggle, ModalController } from '@ionic/angular/lazy';
 
 import { RaceOptions } from '../app-settings';
 
