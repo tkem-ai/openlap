@@ -30,7 +30,7 @@
   </ion-segment>
   <ng-container *ngIf="drivers | async as d">
     <ion-item *ngFor="let model of models">
-      <outline slot="start" [color]="d[model.id]?.color">
+      <outline slot="start" [color]="$safeNavigationMigration(d[model.id]?.color)">
         {{model.id + 1}}
       </outline>
       <ng-container [ngSwitch]="orientation | async">

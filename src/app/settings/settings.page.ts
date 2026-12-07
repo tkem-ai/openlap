@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit, ChangeDetectionStrategy } from '@angular/core';
 
 import { Subscription } from 'rxjs';
 
@@ -7,6 +7,7 @@ import { I18nAlertService, SpeechService } from '../services';
 
 @Component({
     templateUrl: 'settings.page.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class SettingsPage implements OnDestroy, OnInit {

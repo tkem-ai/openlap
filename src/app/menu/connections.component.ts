@@ -1,4 +1,4 @@
-import { Component, Inject, Input, OnDestroy, OnInit } from '@angular/core';
+import { Component, Inject, Input, OnDestroy, OnInit, ChangeDetectionStrategy } from '@angular/core';
 
 import { Platform } from '@ionic/angular';
 
@@ -13,6 +13,7 @@ import { I18nToastService, LoggingService } from '../services';
 @Component({
     selector: 'connections',
     templateUrl: 'connections.component.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class ConnectionsComponent implements OnDestroy, OnInit {

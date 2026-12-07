@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit, ChangeDetectionStrategy } from '@angular/core';
 
 import { PopoverController } from '@ionic/angular';
 
@@ -17,6 +17,7 @@ function stringify(obj) {
 
 @Component({
     templateUrl: 'logging.menu.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class LoggingMenu implements OnDestroy, OnInit {

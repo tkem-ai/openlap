@@ -10,10 +10,10 @@
         <ion-header>
             <ion-toolbar mode="md">
                 <ion-title>
-                    <outline [color]="detail?.driver?.color">
+                    <outline [color]="$safeNavigationMigration(detail?.driver?.color)">
                         {{detail?.position + 1}}
                     </outline>
-                    {{detail?.driver?.name || (placeholder | translate:{number: detail?.id + 1})}}
+                    {{detail?.driver?.name || (placeholder | translate:{number: $safeNavigationMigration(detail?.id) + 1})}}
                 </ion-title>
                 <ion-buttons slot="end">
                     <ion-button (click)="modal.dismiss()">
@@ -30,7 +30,7 @@
                              [item]="detail"
                              [times]="times"
                              [best]="best"
-                             [last]="detail?.laptimes[i + 1]"
+                             [last]="$safeNavigationMigration(detail?.laptimes[i + 1])"
                              [intlap]="intlaps[detail?.id]"
                              [fields]="detailFields">
             </leaderboard-lap>

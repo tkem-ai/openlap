@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 
 import { PopoverController, MenuController, AlertController, ModalController } from '@ionic/angular';
@@ -27,6 +27,7 @@ const compare = {
 
 @Component({
     templateUrl: 'rms.page.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class RmsPage implements OnDestroy, OnInit {

@@ -1,4 +1,4 @@
-import { Component, Input, OnDestroy, OnInit } from '@angular/core';
+import { Component, Input, OnDestroy, OnInit, ChangeDetectionStrategy } from '@angular/core';
 
 import { PopoverController } from '@ionic/angular';
 
@@ -10,6 +10,7 @@ import { I18nAlertService } from '../services';
 
 @Component({
     templateUrl: 'rms.menu.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class RmsMenu implements OnDestroy, OnInit  {

@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 
 import { PopoverController } from '@ionic/angular';
 
@@ -8,6 +8,7 @@ import { LoggingMenu } from './logging.menu';
 
 @Component({
     templateUrl: 'logging.page.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class LoggingPage {

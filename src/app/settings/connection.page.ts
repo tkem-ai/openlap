@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit, ChangeDetectionStrategy } from '@angular/core';
 
 import { firstValueFrom } from 'rxjs';
 
@@ -16,6 +16,7 @@ function isObjectSubset(a, b) {
 
 @Component({
     templateUrl: 'connection.page.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class ConnectionPage implements OnDestroy, OnInit {

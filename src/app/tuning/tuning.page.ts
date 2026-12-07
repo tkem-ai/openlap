@@ -1,4 +1,4 @@
-import { ChangeDetectorRef, Component, OnDestroy, OnInit } from '@angular/core';
+import { ChangeDetectorRef, Component, OnDestroy, OnInit, ChangeDetectionStrategy } from '@angular/core';
 
 import { PopoverController } from '@ionic/angular';
 
@@ -22,6 +22,7 @@ function createModels() {
 
 @Component({
     templateUrl: 'tuning.page.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class TuningPage implements OnDestroy, OnInit {

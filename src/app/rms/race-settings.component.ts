@@ -1,4 +1,4 @@
-import { AfterViewInit, Component, Input, OnInit, ViewChild } from '@angular/core';
+import { AfterViewInit, Component, Input, OnInit, ViewChild, ChangeDetectionStrategy } from '@angular/core';
 
 import { AbstractControl, AbstractControlOptions, FormBuilder, FormControl, FormGroup } from '@angular/forms';
 
@@ -75,6 +75,7 @@ function createRaceForm(fb: FormBuilder, params: Record<string, any>) {
 
 @Component({
     templateUrl: 'race-settings.component.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class RaceSettingsComponent implements AfterViewInit, OnInit {

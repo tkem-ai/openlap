@@ -3,7 +3,7 @@
     <ion-buttons slot="start">
       <ion-menu-button></ion-menu-button>
     </ion-buttons>
-    <race-title [mode]="mode" [laps]="lapcount | async" [time]="session?.timer | async" [finished]="session?.finished | async"></race-title>
+    <race-title [mode]="mode" [laps]="lapcount | async" [time]="$safeNavigationMigration(session?.timer) | async" [finished]="$safeNavigationMigration(session?.finished) | async"></race-title>
     <ion-buttons slot="end">
       <ion-button *ngIf="(orientation | async) == 'landscape'" (click)="toggleSpeech()">
         <ion-icon slot="icon-only" [name]="options?.speech ? 'volume-high-sharp' : 'volume-mute-sharp'"></ion-icon>
@@ -37,5 +37,5 @@
 </ion-content>
 
 <ion-footer>
-  <race-control [cu]="cu | async" [yellowFlag]="session?.yellowFlag | async" (onYellowFlag)="toggleYellowFlag()"></race-control>
+  <race-control [cu]="cu | async" [yellowFlag]="$safeNavigationMigration(session?.yellowFlag) | async" (onYellowFlag)="toggleYellowFlag()"></race-control>
 </ion-footer>
