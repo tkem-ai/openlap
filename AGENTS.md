@@ -34,9 +34,8 @@ CI builds android, ios and pwa on every push and PR; without `gh`, check runs vi
 - Files: `kebab-case.component.ts` / `.page.ts` / `.service.ts` / `.module.ts` /
   `.pipe.ts` / `.directive.ts` / `.menu.ts` (popovers); domain models have no suffix.
   Import through each directory's `index.ts` barrel (`'../services'`, `'../carrera'`).
-- Pages are routed and have no `selector`; components have a short unprefixed one
-  (`checkerboard`). Popovers and modals take `@Input()`s via `componentProps` and
-  dismiss through `PopoverController`/`ModalController`. Pipes carry `@Injectable()`.
+- Pages are routed and have no `selector`; components have a short unprefixed one.
+  Popovers and modals take `@Input()`s via `componentProps` and dismiss via controller.
 - Services are `@Injectable({ providedIn: 'root' })`. Subscribe to settings in
   `ngOnInit`, keep a `private subscription`, unsubscribe in `ngOnDestroy` (or use
   `firstValueFrom()`). Leaf components use `OnPush`; everything else declares
@@ -76,9 +75,8 @@ CI builds android, ios and pwa on every push and PR; without `gh`, check runs vi
 
 - The required check is a clean `npm run build` (strict templates). Do not add tests,
   linters, formatters, state-management libraries or standalone components.
-- Hardware paths (`carrera/`, `backend/`, `rms/session.ts`, firmware update) cannot
-  be verified in CI: say so and describe what to test on a real CU (connect → drop
-  link → reconnect; a multi-car race to its lap/time limit; a firmware update).
+- Hardware paths (`carrera/`, `backend/`, `rms/session.ts`, firmware) cannot be verified
+  in CI: say so and list what to test on a CU (reconnect, a race to its limit, an update).
 - Translations (`src/assets/i18n/`: de en es fr hu it pl pt sk) must keep exactly the
   key set of `en.json`; check with
   `node -e 'const fs=require("fs"),d="src/assets/i18n/",en=Object.keys(JSON.parse(fs.readFileSync(d+"en.json")));for(const f of fs.readdirSync(d)){const k=Object.keys(JSON.parse(fs.readFileSync(d+f)));console.log(f,en.filter(x=>!k.includes(x)),k.filter(x=>!en.includes(x)))}'`.
