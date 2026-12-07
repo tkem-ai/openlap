@@ -1,16 +1,15 @@
 # Open Lap
 
 Slot car race management app for Carrera® DIGITAL 124/132. It talks to the track's
-Control Unit (CU) over Bluetooth LE (Carrera Bluetooth Connect / AppConnect), Web
-Bluetooth or Web Serial and ships as a PWA, an Android app and an iOS app. Angular 20
-(NgModules), Ionic 8, Apache Cordova, RxJS 7, TypeScript 5.8. Single maintainer;
-`master` is the release branch and deploys the PWA to GitHub Pages. Code reviews
-follow `.github/copilot-instructions.md`.
+Control Unit (CU) over Bluetooth LE, Web Bluetooth or Web Serial and ships as a PWA, an
+Android app and an iOS app. Angular 22 (NgModules, zone.js), Ionic 9, Apache Cordova,
+RxJS 7, TypeScript 6.0. Single maintainer; `master` is the release branch and deploys
+the PWA to GitHub Pages. Code reviews follow `.github/copilot-instructions.md`.
 
 ## Commands
 
 ```bash
-npm ci                                  # Node >= 20.5
+npm ci                                  # Node >= 22.22
 npm start                               # ng serve; the "Demo" backend needs no hardware
 npm run build                           # production bundle to www/; the only check
 ionic build --prod -- --base-href=/openlap/ --service-worker   # CI's PWA build
@@ -18,9 +17,9 @@ ionic cordova build android --prod      # native builds need Android SDK / Xcode
 ionic cordova build ios --prod
 ```
 
-No test suite, linter or formatter exists (the `test`/`lint` targets in `angular.json`
-have no installed dependencies). CI builds android, ios and pwa on every push and PR;
-without `gh`, check runs via `https://api.github.com/repos/tkem/openlap/actions/runs?branch=<branch>`.
+No tests, linter or formatter exist (the `angular.json` `test`/`lint` targets are dead).
+CI builds android, ios and pwa on every push and PR; without `gh`, check runs via
+`https://api.github.com/repos/tkem/openlap/actions/runs?branch=<branch>`.
 
 ## Code Style
 
@@ -28,9 +27,10 @@ without `gh`, check runs via `https://api.github.com/repos/tkem/openlap/actions/
   `strict: true` with `strictNullChecks: false` and `noImplicitAny: false`.
 - Loose equality (`==`/`!=`) and legacy template syntax (`*ngIf`, `*ngFor`,
   `[ngSwitch]`) are the convention; never convert them, not even as drive-bys.
-- NgModules only, every declarable has `standalone: false`; templates in `.html`
-  (`templateUrl`), styles in `.scss`. One `import … from 'rxjs'` and one
-  `… from 'rxjs/operators'` per file.
+- NgModules only, every declarable has `standalone: false`; Ionic comes from
+  `@ionic/angular/lazy` (`IonicModule`, controllers, `Platform`), never the package
+  root. Templates in `.html` (`templateUrl`), styles in `.scss`. One
+  `import … from 'rxjs'` and one `… from 'rxjs/operators'` per file.
 - Files: `kebab-case.component.ts` / `.page.ts` / `.service.ts` / `.module.ts` /
   `.pipe.ts` / `.directive.ts` / `.menu.ts` (popovers); domain models have no suffix.
   Import through each directory's `index.ts` barrel (`'../services'`, `'../carrera'`).
@@ -39,8 +39,10 @@ without `gh`, check runs via `https://api.github.com/repos/tkem/openlap/actions/
   dismiss through `PopoverController`/`ModalController`. Pipes carry `@Injectable()`.
 - Services are `@Injectable({ providedIn: 'root' })`. Subscribe to settings in
   `ngOnInit`, keep a `private subscription`, unsubscribe in `ngOnDestroy` (or use
-  `firstValueFrom()`). `OnPush` only on leaf components, never on pages.
+  `firstValueFrom()`). Leaf components use `OnPush`; everything else declares
+  `ChangeDetectionStrategy.Eager` (Angular 22 defaults to `OnPush`).
 - Existing `TODO`/`FIXME` comments record known gaps; leave them unless you fix the gap.
+  `$safeNavigationMigration()` in templates keeps the pre-22 `?.` semantics; leave it.
 
 ## Architecture Constraints
 
@@ -50,9 +52,8 @@ without `gh`, check runs via `https://api.github.com/repos/tkem/openlap/actions/
 - Backends (`backend/`) extend abstract `Backend` (`scan(): Observable<Peripheral>`),
   are `@Injectable()` without `providedIn` and registered as a multi-provider in
   `BackendModule` (`@Inject(Backend) backends: Backend[]`).
-- `Peripheral.connect()` returns a `Subject<ArrayBuffer>` from `createSubject()`:
-  `next()` writes to the device, subscribing re-runs a cold observable that performs
-  the physical connect, so every `retry()` resubscription re-establishes the link.
+- `Peripheral.connect()` returns a `Subject<ArrayBuffer>` (`createSubject()`) whose
+  subscribe re-runs the cold connect, so every `retry()` resubscription reconnects.
 - `ControlUnit.data` is `connectable(…, { resetOnDisconnect: false })` and
   `status`/`getState()` use `shareReplay({ bufferSize: 1, refCount: false })`; keep
   both, or reconnects orphan long-lived subscribers. Reconnect is
@@ -87,13 +88,14 @@ without `gh`, check runs via `https://api.github.com/repos/tkem/openlap/actions/
 
 ## Boundaries
 
-- Never edit `CHANGELOG.md` or bump `version`/`android-versionCode` in `config.xml`;
-  both are release-only.
+- Never edit `CHANGELOG.md` or bump the version in `config.xml`; both are release-only.
 - Never commit `platforms/`, `plugins/`, `www/` or `build.json`.
+- Keep zone.js (`provideZoneChangeDetection()` in `main.ts`) and `IonicModule.forRoot()`
+  until their migrations (zoneless, `provideIonicAngular()`) land in dedicated PRs.
 - Do not re-raise the *Maintainer Decisions* in `.github/copilot-instructions.md`.
 
 ## Git
 
 - Commit subjects are short imperative sentences ending with a period, one logical
-  change per commit. Run `npm run build` before pushing. Update this file in the same
-  PR that changes a convention, and keep it under 100 lines.
+  change per commit; build before pushing. Update this file in the same PR that
+  changes a convention, and keep it under 100 lines.
